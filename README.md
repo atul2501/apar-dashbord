@@ -15,8 +15,8 @@ To see the design without SAP, run `npm run demo`. It uses made-up rows and show
 1. Install [Node.js](https://nodejs.org) 22.9 or newer and [Git](https://git-scm.com). Check with `node -v` and `git --version`.
 2. Download and start the dashboard. The first start creates `.env`.
    ```
-   git clone -b feature/qc-dashboard https://github.com/atul2501/apar-dashbord.git
-   cd apar-dashbord
+   git clone -b feature/qc-dashboard https://github.com/atul2501/apar-dashboard.git
+   cd apar-dashboard
    npm start
    ```
    Leave out `-b feature/qc-dashboard` once the code is merged into `main`.
