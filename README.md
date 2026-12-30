@@ -11,8 +11,20 @@ After that, `npm start` just starts the dashboard. If packages are added to the 
 
 To see the design without SAP, run `npm run demo`. It uses made-up rows and shows a red "DEMO DATA" label.
 
-## Match the table to SAP
-The `LIVE_FEED` field names in `FIELDS`, at the top of `public/app.js`, are placeholders. Replace them with the real names. If they do not match, the page shows a red message listing the names SAP sent.
+## Where the table data comes from
+| Column | SAP `LIVE_FEED` field |
+|---|---|
+| Source Description | `BLENDER_DESC`; if empty, `PROCESS - SUB_SMTYPE` |
+| Bottle | `BOTTLE_NUMBER` |
+| Grade | `GRADE` |
+| Sample Drawn | `SAMPLE_DRAWN` |
+| At QC Window | `AT_QC_WINDOW` |
+| Testing Started | `TESTING_STARTED` |
+| Testing Done | `TESTING_DONE` |
+| Density | `DENSITY` |
+| Remark | `REMARK` |
+
+The names are set in `FIELDS` at the top of `public/app.js`. If SAP renames a field, the page shows a red message listing the names SAP sent. The cards show the `DAS_SUMMARY` counts, and all times are shown exactly as SAP sends them.
 
 ## Good to know
 - The page refreshes every 5 seconds while SAP sends `AUTO_REF: true`. If it is `false`, reload the page to update.

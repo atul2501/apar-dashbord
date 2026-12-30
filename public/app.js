@@ -1,14 +1,14 @@
-// PLACEHOLDER NAMES: replace the values with the real LIVE_FEED field names.
-// For the four time columns use ['DATE_FIELD', 'TIME_FIELD'],
-// or a single name if SAP sends date and time together.
+// Table column -> SAP LIVE_FEED field name.
 const FIELDS = {
-  source: 'SOURCE_DESC',
-  bottle: 'BOTTLE',
+  source: 'BLENDER_DESC',
+  process: 'PROCESS', // process and type are shown when BLENDER_DESC is empty
+  type: 'SUB_SMTYPE',
+  bottle: 'BOTTLE_NUMBER',
   grade: 'GRADE',
-  sampleDrawn: ['SAMPLE_DRAWN_DATE', 'SAMPLE_DRAWN_TIME'],
-  atQcWindow: ['QC_WINDOW_DATE', 'QC_WINDOW_TIME'],
-  testingStarted: ['TEST_START_DATE', 'TEST_START_TIME'],
-  testingDone: ['TEST_DONE_DATE', 'TEST_DONE_TIME'],
+  sampleDrawn: 'SAMPLE_DRAWN',
+  atQcWindow: 'AT_QC_WINDOW',
+  testingStarted: 'TESTING_STARTED',
+  testingDone: 'TESTING_DONE',
   density: 'DENSITY',
   remark: 'REMARK',
 };
@@ -39,15 +39,17 @@ const formatTime = ({ h, mi, s }) => `${pad(h % 12 || 12)}:${pad(mi)}:${pad(s)} 
 
 const read = (row, name) => String(row[name] ?? '').trim();
 
+function sourceText(row) {
+  return read(row, FIELDS.source)
+    || [read(row, FIELDS.process), read(row, FIELDS.type)].filter(Boolean).join(' - ')
+    || DASH;
+}
+
+// Splits "29.12.2026 13:24:50" into a date line and a time line.
 function dateTimeText(row, field) {
-  let date, time;
-  if (Array.isArray(field)) {
-    [date, time] = field.map((name) => read(row, name));
-  } else {
-    const raw = read(row, field);
-    const m = /^(\d{8}|\S{10})[T ]*(.*)$/.exec(raw);
-    [date, time] = m ? [m[1], m[2]] : [raw, ''];
-  }
+  const raw = read(row, field);
+  const m = /^(\d{8}|\S{10})[T ]*(.*)$/.exec(raw);
+  const [date, time] = m ? [m[1], m[2]] : [raw, ''];
   const d = parseDate(date);
   // Blank SAP dates contain only zeros and separators. Show anything else unknown as sent.
   if (!d) return /[1-9a-z]/i.test(date) ? `${date} ${time}`.trim() : DASH;
@@ -76,7 +78,7 @@ function renderRows(feed) {
     const time = (key) => cell(dateTimeText(row, FIELDS[key]), 'time');
     const tr = document.createElement('tr');
     tr.append(
-      cell(text('source')), cell(text('bottle'), 'mono'), cell(text('grade')),
+      cell(sourceText(row)), cell(text('bottle'), 'mono'), cell(text('grade')),
       time('sampleDrawn'), time('atQcWindow'), time('testingStarted'), time('testingDone'),
       cell(text('density'), 'mono'), cell(text('remark')),
     );
@@ -88,7 +90,7 @@ function renderRows(feed) {
 function mappingWarning(feed) {
   if (!feed.length) return '';
   const received = new Set(feed.flatMap(Object.keys));
-  const missing = Object.values(FIELDS).flat().filter((name) => !received.has(name));
+  const missing = Object.values(FIELDS).filter((name) => !received.has(name));
   return missing.length
     ? `Field names need updating in app.js. Not found: ${missing.join(', ')}. SAP sent: ${[...received].join(', ')}.`
     : '';
