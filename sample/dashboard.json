@@ -1,0 +1,123 @@
+{
+  "DAS_SUMMARY": {
+    "TOTAL_COUNT": 9,
+    "SAMPLE_DRAWN": 0,
+    "AT_QC_WINDOW": 2,
+    "TESTING_STARTED": 0,
+    "TESTING_DONE": 7
+  },
+  "LIVE_FEED": [
+    {
+      "SOURCE_DESC": "B012 - Blender 12",
+      "BOTTLE": "BT0001",
+      "GRADE": "TO335HX",
+      "SAMPLE_DRAWN_DATE": "24.12.2026",
+      "SAMPLE_DRAWN_TIME": "21:00:12",
+      "QC_WINDOW_DATE": "24.12.2026",
+      "QC_WINDOW_TIME": "21:00:12",
+      "TEST_START_DATE": "00.00.0000",
+      "TEST_START_TIME": "00:00:00",
+      "TEST_DONE_DATE": "00.00.0000",
+      "TEST_DONE_TIME": "00:00:00",
+      "DENSITY": "0.8725",
+      "REMARK": "YES, OK"
+    },
+    {
+      "SOURCE_DESC": "TK04 - Storage Tank 4",
+      "BOTTLE": "BT0002",
+      "GRADE": "TO102060",
+      "SAMPLE_DRAWN_DATE": "24.12.2026",
+      "SAMPLE_DRAWN_TIME": "20:45:30",
+      "QC_WINDOW_DATE": "24.12.2026",
+      "QC_WINDOW_TIME": "21:00:12",
+      "TEST_START_DATE": "00.00.0000",
+      "TEST_START_TIME": "00:00:00",
+      "TEST_DONE_DATE": "00.00.0000",
+      "TEST_DONE_TIME": "00:00:00",
+      "DENSITY": "0.8669",
+      "REMARK": "YES, OK"
+    },
+    {
+      "SOURCE_DESC": "TK01 - Storage Tank 1",
+      "BOTTLE": "BT0003",
+      "GRADE": "TO335H",
+      "SAMPLE_DRAWN_DATE": "24.12.2026",
+      "SAMPLE_DRAWN_TIME": "20:30:17",
+      "QC_WINDOW_DATE": "00.00.0000",
+      "QC_WINDOW_TIME": "00:00:00",
+      "TEST_START_DATE": "24.12.2026",
+      "TEST_START_TIME": "19:20:14",
+      "TEST_DONE_DATE": "00.00.0000",
+      "TEST_DONE_TIME": "00:00:00",
+      "DENSITY": "0.8751",
+      "REMARK": "NOT OK"
+    },
+    {
+      "SOURCE_DESC": "B011 - Blender 11",
+      "BOTTLE": "BT0004",
+      "GRADE": "TO102060H",
+      "SAMPLE_DRAWN_DATE": "24.12.2026",
+      "SAMPLE_DRAWN_TIME": "20:15:26",
+      "QC_WINDOW_DATE": "00.00.0000",
+      "QC_WINDOW_TIME": "00:00:00",
+      "TEST_START_DATE": "24.12.2026",
+      "TEST_START_TIME": "19:20:14",
+      "TEST_DONE_DATE": "00.00.0000",
+      "TEST_DONE_TIME": "00:00:00",
+      "DENSITY": "0.8674",
+      "REMARK": "NOT OK"
+    },
+    {
+      "SOURCE_DESC": "AVF3 - Vac Filtration 3",
+      "BOTTLE": "BT0005",
+      "GRADE": "TO335H",
+      "SAMPLE_DRAWN_DATE": "24.12.2026",
+      "SAMPLE_DRAWN_TIME": "19:55:09",
+      "QC_WINDOW_DATE": "24.12.2026",
+      "QC_WINDOW_TIME": "21:00:12",
+      "TEST_START_DATE": "24.12.2026",
+      "TEST_START_TIME": "19:20:14",
+      "TEST_DONE_DATE": "24.12.2026",
+      "TEST_DONE_TIME": "19:20:14",
+      "DENSITY": "0.8749",
+      "REMARK": "YES, OK"
+    },
+    {
+      "SOURCE_DESC": "P04R - Receiver 4R",
+      "BOTTLE": "BT0006",
+      "GRADE": "TO102060",
+      "SAMPLE_DRAWN_DATE": "24.12.2026",
+      "SAMPLE_DRAWN_TIME": "19:40:28",
+      "QC_WINDOW_DATE": "24.12.2026",
+      "QC_WINDOW_TIME": "19:40:28",
+      "TEST_START_DATE": "24.12.2026",
+      "TEST_START_TIME": "19:20:14",
+      "TEST_DONE_DATE": "24.12.2026",
+      "TEST_DONE_TIME": "19:20:14",
+      "DENSITY": "0.8681",
+      "REMARK": "YES, OK"
+    },
+    {
+      "SOURCE_DESC": "AVF2 - Vac Filtration 2",
+      "BOTTLE": "BT0007",
+      "GRADE": "TO10X",
+      "SAMPLE_DRAWN_DATE": "24.12.2026",
+      "SAMPLE_DRAWN_TIME": "19:20:14",
+      "QC_WINDOW_DATE": "24.12.2026",
+      "QC_WINDOW_TIME": "19:20:14",
+      "TEST_START_DATE": "24.12.2026",
+      "TEST_START_TIME": "19:20:14",
+      "TEST_DONE_DATE": "24.12.2026",
+      "TEST_DONE_TIME": "19:20:14",
+      "DENSITY": "0.8657",
+      "REMARK": "NOT OK"
+    }
+  ],
+  "METADATA": {
+    "DAS_DATE": "24.12.2026",
+    "DAS_TIME": "22:24:36",
+    "SHIFT": "A",
+    "AUTO_REF": true,
+    "STATUS": "LIVE"
+  }
+}
